@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth — Household Budget</title>
+<meta name="description" content="Hearth is a household budget site for the Rivera family: track spending, plan with the 50/30/20 rule, save toward goals and read a monthly report. Works offline, data stays in your browser.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/"><span class="brand-mark">Hearth</span><span class="brand-tag">Household Budget</span></a>
+    <nav id="nav" aria-label="Sections"></nav>
+    <span class="left-badge" id="left-badge">$260 left</span>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <p><strong>Hearth — Every dollar has a job.</strong> Demo data for the Rivera household, November 2026. Everything is stored in your browser only — nothing leaves this device.</p>
+  <p><button class="btn small" id="reset-demo" type="button">Reset demo data</button></p>
+</footer>
+<script>
+  document.getElementById('reset-demo').addEventListener('click', function () {
+    if (window.confirm('Reset all demo data back to the November seed?')) {
+      try { localStorage.removeItem('hearth-budget-v1'); } catch (e) { /* storage unavailable */ }
+      location.reload();
+    }
+  });
+</script>
+</body>
+</html>
